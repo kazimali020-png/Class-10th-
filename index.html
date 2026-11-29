@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UKS ACADEMY – Class 10 Science & Arts Complete Board Examination Test App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --secondary: #0f766e;
+            --accent: #d97706;
+            --danger: #dc2626;
+            --success: #15803d;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 85px;
+        }
+
+        .urdu-text, [dir="rtl"] {
+            font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+            line-height: 2.25;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 14px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+        }
+
+        .header-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            background: var(--accent);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .brand-title h1 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.15;
+        }
+
+        .brand-title span {
+            font-size: 11px;
+            opacity: 0.9;
+            display: block;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-pill {
+            background: rgba(255,255,255,0.14);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.28);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-pill:hover, .btn-pill.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .hero-banner h2 {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .hero-tagline {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Cards & Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .card-clickable {
+            cursor: pointer;
+        }
+
+        .card-clickable:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .group-card {
+            border-left: 5px solid var(--primary);
+        }
+
+        .group-card.arts {
+            border-left-color: var(--secondary);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 16px 12px;
+        }
+
+        .feature-icon {
+            font-size: 26px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .feature-sub {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: var(--secondary); color: white; }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
+        .btn-outline:hover { background: #f1f5f9; border-color: var(--primary); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; }
+        .btn-block { width: 100%; }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-green { background: #dcfce7; color: #166534; }
+        .badge-amber { background: #fef3c7; color: #92400e; }
+        .badge-red { background: #fee2e2; color: #991b1b; }
+        .badge-purple { background: #f3e8ff; color: #6b21a8; }
+
+        /* Quiz UI */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--card);
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .timer-pill {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .progress-bar-wrap {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--secondary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .q-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .q-text {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.15s;
+        }
+
+        [dir="rtl"] .option-btn {
+            text-align: right;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: #dbeafe;
+            font-weight: 700;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: #dcfce7;
+            color: #14532d;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .opt-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .explanation-box {
+            background: #f0fdf4;
+            border-left: 4px solid var(--success);
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 14px;
+            font-size: 14px;
+        }
+
+        [dir="rtl"] .explanation-box {
+            border-left: none;
+            border-right: 4px solid var(--success);
+        }
+
+        .rubric-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        /* Stats */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-lbl {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .bar-row {
+            margin-bottom: 10px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .bar-track {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 6px;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px;
+            z-index: 99;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item span.icon {
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px 16px;
+            margin-top: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media print {
+            header, .bottom-nav, .no-print, footer {
+                display: none !important;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .card {
+                box-shadow: none;
+                border: none;
+            }
+        }
+
+        .hidden { display: none !important; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .mt-2 { margin-top: 10px; }
+        .mb-2 { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand" onclick="navigate('home')">
+            <div class="brand-logo">UKS</div>
+            <div class="brand-title">
+                <h1>UKS ACADEMY</h1>
+                <span id="hdr-sub">CLASS 10 – COMPLETE BOARD EXAMINATION PREPARATION</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn-pill" id="lang-toggle" onclick="toggleLanguage()">اردو / EN</button>
+            <button class="btn-pill" onclick="navigate('profile')">👤 <span id="hdr-student">Guest</span></button>
+        </div>
+    </div>
+</header>
+
+<main class="container" id="app-root"></main>
+
+<footer>
+    <div><strong>Powered by UKS Academy – Smart Learning, Better Results</strong></div>
+    <div>Official Website: <a href="https://www.uksacademy.com" target="_blank">https://www.uksacademy.com</a></div>
+    <div style="font-size: 11px; margin-top: 6px;">Aligned with National Curriculum of Pakistan (SNC), PCTB Textbooks, PECTAA & Punjab BISE Schemes</div>
+</footer>
+
+<nav class="bottom-nav">
+    <button class="nav-item active" data-view="home" onclick="navigate('home')">
+        <span class="icon">🏠</span>
+        <span data-i18n="nav_home">Home</span>
+    </button>
+    <button class="nav-item" data-view="past_papers" onclick="navigate('past_papers')">
+        <span class="icon">📜</span>
+        <span data-i18n="nav_past">5-Yr Papers</span>
+    </button>
+    <button class="nav-item" data-view="notebook" onclick="navigate('notebook')">
+        <span class="icon">📓</span>
+        <span data-i18n="nav_notebook">Mistakes</span>
+    </button>
+    <button class="nav-item" data-view="dashboard" onclick="navigate('dashboard')">
+        <span class="icon">📊</span>
+        <span data-i18n="nav_dash">Dashboard</span>
+    </button>
+    <button class="nav-item" data-view="admin" onclick="navigate('admin')">
+        <span class="icon">⚙️</span>
+        <span data-i18n="nav_admin">Admin</span>
+    </button>
+</nav>
+
+<script>
+const TRANSLATIONS = {
+    en: {
+        nav_home: "Home",
+        nav_past: "5-Yr Papers",
+        nav_notebook: "Mistakes",
+        nav_dash: "Dashboard",
+        nav_admin: "Admin",
+        hero_title: "CLASS 10 SCIENCE & ARTS GROUPS TEST PREPARATION",
+        hero_tagline: "Prepare Smart • Practice More • Achieve Excellence",
+        sci_group: "Science Group (Class 10)",
+        sci_desc: "Physics, Chemistry, Mathematics, Biology OR Computer Science & Entrepreneurship + Pakistan Studies & Compulsory",
+        arts_group: "Arts / Humanities Group (Class 10)",
+        arts_desc: "General Science, General Mathematics, Pakistan Studies, Civics, Education, Home Economics, Punjabi + Compulsory",
+        select_combo: "Select Subject Combination",
+        daily_challenge: "Daily Challenge",
+        repeated_qs: "Repeated Questions",
+        paper_gen: "Paper Generator",
+        bookmarks: "Revision & Formula Book",
+        analytics: "Past-Paper Analytics",
+        syllabus_note: "Verified Syllabus Session: 2025–2026 (PCTB Scheme Notified 08-01-2025 & NCP/SNC). Outdated/deleted topics isolated in Historical Archive.",
+        submit_ans: "Check Answer",
+        next_q: "Next Question",
+        finish_test: "Finish & View Result",
+        explanation: "Detailed Explanation / Solution:",
+        source_meta: "Verified Board & Syllabus Metadata:"
+    },
+    ur: {
+        nav_home: "ہوم",
+        nav_past: "5 سالہ پیپرز",
+        nav_notebook: "غلطیاں",
+        nav_dash: "ڈیش بورڈ",
+        nav_admin: "ایڈمن",
+        hero_title: "دہم کلاس سائنس اور آرٹس گروپس – مکمل بورڈ امتحان کی تیاری",
+        hero_tagline: "ہوشیار تیاری کریں • زیادہ مشق کریں • نمایاں کامیابی حاصل کریں",
+        sci_group: "سائنس گروپ (دہم کلاس)",
+        sci_desc: "فزکس، کیمسٹری، ریاضی، بیالوجی یا کمپیوٹر سائنس اینڈ انٹرپرینیورشپ + مطالعہ پاکستان اور لازمی مضامین",
+        arts_group: "آرٹس / ہیومینٹیز گروپ (دہم کلاس)",
+        arts_desc: "جنرل سائنس، جنرل ریاضی، مطالعہ پاکستان، سوکس، ایجوکیشن، ہوم اکنامکس، پنجابی + لازمی مضامین",
+        select_combo: "اپنے مضامین منتخب کریں",
+        daily_challenge: "ڈیلی چیلنج",
+        repeated_qs: "بار بار آنے والے سوالات",
+        paper_gen: "پیپر جنریٹر",
+        bookmarks: "فارمولا اور ریویژن بک",
+        analytics: "سابقہ پیپرز کا تجزیہ",
+        syllabus_note: "تصدیق شدہ تعلیمی سیشن 2025-2026 (پنجاب کریکولم اینڈ ٹیکسٹ بک بورڈ سکیم) کے مطابق۔ پرانے/حذف شدہ موضوعات علیحدہ محفوظ ہیں۔",
+        submit_ans: "جواب چیک کریں",
+        next_q: "اگلا سوال",
+        finish_test: "نتیجہ دیکھیں",
+        explanation: "تفصیلی وضاحت / حل:",
+        source_meta: "مستند بورڈ اور نصاب کا حوالہ:"
+    }
+};
+
+const PUNJAB_BOARDS = [
+    "BISE Lahore", "BISE Faisalabad", "BISE Gujranwala",
+    "BISE Rawalpindi", "BISE Multan", "BISE Sargodha",
+    "BISE Bahawalpur", "BISE Sahiwal", "BISE Dera Ghazi Khan"
+];
+
+const SUBJECTS_CATALOG = [
+    // Compulsory (Both Groups)
+    { id: "quran10", code: "QRN-10", group: "both", type: "compulsory", name_en: "Translation of the Holy Quran", name_ur: "ترجمۃ القرآن المجید", totalMarks: 50, timeMins: 90, chapters: ["Surah Al-An'am", "Surah Al-A'raf", "Surah Yunus", "Surah Hud", "Surah Ar-Ra'd"] },
+    { id: "urdu10", code: "URD-10", group: "both", type: "compulsory", name_en: "Urdu (Lazmi)", name_ur: "اردو لازمی", totalMarks: 75, timeMins: 150, chapters: ["مرزا محمد سعید", "نظریہ پاکستان", "پرستان کی شہزادی", "اردو ادب میں عید الفطر", "مجھے میرے دوستوں سے بچاؤ", "حمد و نعت و غزلیات", "قواعد و انشاء"] },
+    { id: "english10", code: "ENG-10", group: "both", type: "compulsory", name_en: "English", name_ur: "انگریزی", totalMarks: 75, timeMins: 150, chapters: ["Hazrat Muhammad (ﷺ) an Embodiment of Justice", "Chinese New Year", "Try Again (Poem)", "First Aid", "Television vs. Newspapers", "Grammar, Voice, Narration & Essays"] },
+    { id: "pakstudies10", code: "PST-10", group: "both", type: "compulsory", name_en: "Pakistan Studies", name_ur: "مطالعہ پاکستان", totalMarks: 50, timeMins: 90, chapters: ["History of Pakistan (1971–Present)", "Pakistan and World Affairs", "Economic Development", "Population, Society & Culture of Pakistan", "Protection of Women"] },
+    { id: "islamiat10", code: "ISL-10", group: "both", type: "compulsory", name_en: "Islamiat / Ethics", name_ur: "اسلامیات لازمی / اخلاقیات", totalMarks: 50, timeMins: 90, chapters: ["سورۃ الاحزاب و الممتحنہ", "احادیثِ نبوی ﷺ", "موضوعاتی مطالعہ (طہارت، صبر، عائلی زندگی)"] },
+
+    // Science Group
+    { id: "math10", code: "MTH-10", group: "science", type: "core", name_en: "Mathematics (Science)", name_ur: "ریاضی (سائنس)", totalMarks: 75, timeMins: 150, chapters: ["Quadratic Equations", "Theory of Quadratic Equations", "Variations", "Partial Fractions", "Sets and Functions", "Basic Statistics", "Introduction to Trigonometry", "Theorems on Circles & Chords"] },
+    { id: "physics10", code: "PHY-10", group: "science", type: "core", name_en: "Physics", name_ur: "فزکس (طبیعیات)", totalMarks: 60, timeMins: 120, chapters: ["Simple Harmonic Motion and Waves", "Sound", "Geometrical Optics", "Electrostatics", "Current Electricity", "Electromagnetism", "Basic Electronics", "Information & Communication Technology", "Atomic and Nuclear Physics"] },
+    { id: "chemistry10", code: "CHM-10", group: "science", type: "core", name_en: "Chemistry", name_ur: "کیمسٹری (کیمیا)", totalMarks: 60, timeMins: 120, chapters: ["Chemical Equilibrium", "Acids, Bases and Salts", "Organic Chemistry", "Hydrocarbons", "Biochemistry", "Environmental Chemistry I: The Atmosphere", "Environmental Chemistry II: Water", "Chemical Industries"] },
+    { id: "biology10", code: "BIO-10", group: "science", type: "elective_sci", name_en: "Biology", name_ur: "بیالوجی (حیاتیات)", totalMarks: 60, timeMins: 120, chapters: ["Gaseous Exchange", "Homeostasis", "Coordination and Control", "Support and Movement", "Reproduction", "Inheritance", "Man and His Environment", "Biotechnology", "Pharmacology"] },
+    { id: "computer10", code: "CSC-10", group: "science", type: "elective_sci", name_en: "Computer Science & Entrepreneurship", name_ur: "کمپیوٹر سائنس اینڈ انٹرپرینیورشپ", totalMarks: 50, timeMins: 120, chapters: ["Introduction to Programming (C / Python)", "User Interaction & Operators", "Conditional Logic", "Loop Structure", "Arrays & Functions", "Cyber Safety & Digital Citizenship", "Entrepreneurship & Business Planning"] },
+
+    // Arts / Humanities Group
+    { id: "gensci10", code: "GSC-10", group: "arts", type: "core", name_en: "General Science", name_ur: "جنرل سائنس", totalMarks: 75, timeMins: 150, chapters: ["Energy", "Current Electricity", "Electronics", "Science and Technology", "Space and Nuclear Program of Pakistan"] },
+    { id: "genmath10", code: "GMT-10", group: "arts", type: "core", name_en: "General Mathematics", name_ur: "جنرل ریاضی", totalMarks: 75, timeMins: 150, chapters: ["Algebraic Formulas and Applications", "Factorization", "Algebraic Manipulation", "Linear Equations and Inequalities", "Quadratic Equations", "Matrices and Determinants", "Fundamentals of Geometry", "Practical Geometry", "Areas and Volumes", "Introduction to Coordinate Geometry"] },
+    { id: "civics10", code: "CIV-10", group: "arts", type: "elective_arts", name_en: "Civics", name_ur: "سوکس (شہریت)", totalMarks: 75, timeMins: 150, chapters: ["Constitutional History of Pakistan", "Constitution of 1973", "Local Government System", "Pakistan and International Organizations"] },
+    { id: "education10", code: "EDU-10", group: "arts", type: "elective_arts", name_en: "Education", name_ur: "ایجوکیشن (علم التعلیم)", totalMarks: 75, timeMins: 150, chapters: ["Education in Pakistan", "Educational Policies", "Problems of Education", "Guidance and Counseling"] },
+    { id: "homeeco10", code: "HEC-10", group: "arts", type: "elective_arts", name_en: "Home Economics", name_ur: "ہوم اکنامکس", totalMarks: 75, timeMins: 150, chapters: ["Management of Family Resources", "Meal Planning", "Home Furnishing", "Consumer Education"] },
+    { id: "punjabi10", code: "PNJ-10", group: "arts", type: "elective_arts", name_en: "Punjabi", name_ur: "پنجابی", totalMarks: 75, timeMins: 150, chapters: ["حمد تے نعت", "کلاسیکی شاعری", "جدید نظماں تے غزلاں", "نثری اسباق تے قواعد"] }
+];
+
+const DEFAULT_QUESTIONS = [
+    {
+        id: "PHY10-001",
+        subject: "physics10",
+        chapter: "Simple Harmonic Motion and Waves",
+        topic: "Simple Pendulum",
+        qType: "mcq",
+        difficulty: "Easy",
+        marks: 1,
+        q_en: "If the length of a simple pendulum is doubled, its time period becomes:",
+        q_ur: "اگر سادہ پینڈولم کی لمبائی دوگنا کر دی جائے تو اس کا ٹائم پیریڈ ہو جائے گا:",
+        options_en: ["2T", "√2 T", "T / 2", "T / √2"],
+        options_ur: ["2T", "√2 T", "T / 2", "T / √2"],
+        answerIndex: 1,
+        exp_en: "Time period of a simple pendulum is T = 2π√(l/g). When l' = 2l, T' = 2π√(2l/g) = √2 T.",
+        exp_ur: "سادہ پینڈولم کا ٹائم پیریڈ T = 2π√(l/g) ہوتا ہے۔ لمبائی دوگنا کرنے پر ٹائم پیریڈ √2 گنا بڑھ جاتا ہے۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Lahore",
+        year: "2024",
+        session: "First Annual",
+        frequency: 6,
+        boardsAppeared: ["BISE Lahore", "BISE Gujranwala", "BISE Faisalabad", "BISE Multan"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "PHY10-002",
+        subject: "physics10",
+        chapter: "Sound",
+        topic: "Speed of Sound & Echo",
+        qType: "numerical",
+        difficulty: "Moderate",
+        marks: 5,
+        q_en: "A student clapped his hands near a cliff and heard the echo after 5 seconds. What is the distance of the cliff from the student if the speed of sound is taken as 346 m/s?",
+        q_ur: "ایک طالب علم نے ایک چٹان کے قریب تالی بجائی اور 5 سیکنڈ بعد گونج سنی۔ اگر آواز کی رفتار 346 m/s ہو تو چٹان کا طالب علم سے فاصلہ معلوم کریں۔",
+        modelAns_en: "Given: Time for echo t = 5 s, Speed of sound v = 346 m/s
+Required: Distance d = ?
+Formula: 2d = v × t  =>  d = (v × t) / 2
+Substitution: d = (346 × 5) / 2 = 1730 / 2 = 865 m
+Result: The distance of the cliff is 865 m.",
+        modelAns_ur: "دی گئی مقداریں: وقت t = 5 s، آواز کی رفتار v = 346 m/s
+مطلوب: فاصلہ d = ?
+فارمولا: 2d = v × t  =>  d = (346 × 5) / 2 = 865 m",
+        rubric_en: "1 Mark: Given & Required | 1 Mark: Formula d = vt/2 | 2 Marks: Calculation | 1 Mark: Final answer with SI unit (m).",
+        sourceType: "Textbook Exercise Question",
+        board: "BISE Rawalpindi",
+        year: "2025",
+        session: "First Annual",
+        frequency: 5,
+        boardsAppeared: ["BISE Rawalpindi", "BISE Lahore", "BISE Sargodha"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "PHY10-003",
+        subject: "physics10",
+        chapter: "Geometrical Optics",
+        topic: "Refractive Index & Snell's Law",
+        qType: "mcq",
+        difficulty: "Moderate",
+        marks: 1,
+        q_en: "The refractive index of diamond is:",
+        q_ur: "ہیرے (Diamond) کا ریفریکٹو انڈیکس کتنا ہوتا ہے؟",
+        options_en: ["1.33", "1.52", "2.42", "1.00"],
+        options_ur: ["1.33", "1.52", "2.42", "1.00"],
+        answerIndex: 2,
+        exp_en: "Diamond has a very high refractive index of 2.42 (Water = 1.33, Crown glass = 1.52, Air = 1.00).",
+        exp_ur: "ہیرے کا ریفریکٹو انڈیکس 2.42 ہوتا ہے جبکہ پانی کا 1.33 اور شیشے کا 1.52 ہوتا ہے۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Multan",
+        year: "2023",
+        session: "First Annual",
+        frequency: 5,
+        boardsAppeared: ["BISE Multan", "BISE Bahawalpur", "BISE Sahiwal", "BISE Lahore"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "CHM10-001",
+        subject: "chemistry10",
+        chapter: "Chemical Equilibrium",
+        topic: "Equilibrium Constant Kc",
+        qType: "mcq",
+        difficulty: "Moderate",
+        marks: 1,
+        q_en: "For the reaction H₂(g) + I₂(g) ⇌ 2HI(g), the units of equilibrium constant Kc are:",
+        q_ur: "تعامل H₂(g) + I₂(g) ⇌ 2HI(g) کے لیے ایکوی لبریم کانسٹنٹ Kc کے یونٹس کیا ہوں گے؟",
+        options_en: ["mol dm⁻³", "mol⁻¹ dm³", "No units", "mol² dm⁻⁶"],
+        options_ur: ["mol dm⁻³", "mol⁻¹ dm³", "کوئی یونٹ نہیں", "mol² dm⁻⁶"],
+        answerIndex: 2,
+        exp_en: "Since total moles of reactants (1 + 1 = 2) equal total moles of products (2), all concentration units cancel out in Kc = [HI]² / ([H₂][I₂]).",
+        exp_ur: "چونکہ ری ایکٹنٹس اور پراڈکٹس کے مولز کی تعداد برابر (2 = 2) ہے اس لیے Kc کا کوئی یونٹ نہیں ہوگا۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Faisalabad",
+        year: "2024",
+        session: "First Annual",
+        frequency: 7,
+        boardsAppeared: ["BISE Faisalabad", "BISE Lahore", "BISE Gujranwala", "BISE Multan", "BISE Sargodha"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "CHM10-002",
+        subject: "chemistry10",
+        chapter: "Acids, Bases and Salts",
+        topic: "pH Scale",
+        qType: "short",
+        difficulty: "Easy",
+        marks: 2,
+        q_en: "Define pH and calculate the pH of a 0.01 M solution of HCl.",
+        q_ur: "pH کی تعریف کریں اور 0.01 M ہائیڈروکلورک ایسڈ (HCl) محلول کی pH معلوم کریں۔",
+        modelAns_en: "Definition: pH is the negative logarithm of molar concentration of hydrogen ions: pH = -log[H⁺].
+Calculation: [H⁺] = 0.01 M = 10⁻² M.
+pH = -log(10⁻²) = 2.",
+        modelAns_ur: "تعریف: ہائیڈروجن آئنز کی مولر کنسنٹریشن کے منفی لوگارتھم کو pH کہتے ہیں۔
+حساب: [H⁺] = 10⁻² M اس لیے pH = -log(10⁻²) = 2۔",
+        rubric_en: "1 Mark: Formula & definition | 1 Mark: Accurate calculation showing pH = 2.",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Lahore",
+        year: "2025",
+        session: "First Annual",
+        frequency: 6,
+        boardsAppeared: ["BISE Lahore", "BISE Sahiwal", "BISE DG Khan"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "MTH10-001",
+        subject: "math10",
+        chapter: "Quadratic Equations",
+        topic: "Standard Form & Roots",
+        qType: "mcq",
+        difficulty: "Easy",
+        marks: 1,
+        q_en: "The number of methods to solve a quadratic equation is:",
+        q_ur: "دو درجی مساوات (Quadratic Equation) کو حل کرنے کے طریقوں کی تعداد کتنی ہے؟",
+        options_en: ["1", "2", "3", "4"],
+        options_ur: ["1", "2", "3", "4"],
+        answerIndex: 2,
+        exp_en: "There are three standard methods: (1) Factorization, (2) Completing Square, and (3) Quadratic Formula.",
+        exp_ur: "دو درجی مساوات حل کرنے کے تین بنیادی طریقے ہیں: تجزی، تکمیل مربع، اور دو درجی فارمولا۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Gujranwala",
+        year: "2024",
+        session: "First Annual",
+        frequency: 8,
+        boardsAppeared: ["BISE Gujranwala", "BISE Lahore", "BISE Multan", "BISE Faisalabad", "BISE Rawalpindi", "BISE Bahawalpur"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "BIO10-001",
+        subject: "biology10",
+        chapter: "Gaseous Exchange",
+        topic: "Human Respiratory System",
+        qType: "mcq",
+        difficulty: "Easy",
+        marks: 1,
+        q_en: "The cartilaginous rings in the wall of trachea are:",
+        q_ur: "سانس کی نالی (Trachea) کی دیوار میں پائے جانے والے کرکری ہڈی کے چھلے کس شکل کے ہوتے ہیں؟",
+        options_en: ["O-shaped", "C-shaped", "U-shaped", "S-shaped"],
+        options_ur: ["O شکل کے", "C شکل کے", "U شکل کے", "S شکل کے"],
+        answerIndex: 1,
+        exp_en: "C-shaped cartilaginous rings prevent the trachea from collapsing when there is no air in it.",
+        exp_ur: "C شکل کے کرکری ہڈی کے چھلے ہوا نہ ہونے کی صورت میں سانس کی نالی کو پچکنے سے بچاتے ہیں۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Sahiwal",
+        year: "2024",
+        session: "First Annual",
+        frequency: 6,
+        boardsAppeared: ["BISE Sahiwal", "BISE Lahore", "BISE Multan", "BISE Sargodha"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "CSC10-001",
+        subject: "computer10",
+        chapter: "Conditional Logic",
+        topic: "Selection Statements",
+        qType: "mcq",
+        difficulty: "Easy",
+        marks: 1,
+        q_en: "Which operator is used to check equality between two values in C / Python programming?",
+        q_ur: "پروگرامنگ میں دو مقداروں کی برابری چیک کرنے کے لیے کون سا آپریٹر استعمال ہوتا ہے؟",
+        options_en: ["=", "==", "!=", "<>"],
+        options_ur: ["=", "==", "!=", "<>"],
+        answerIndex: 1,
+        exp_en: "Single '=' is the assignment operator, whereas double '==' is the relational equality operator.",
+        exp_ur: "سنگل '=' ویلیو تفویض (Assign) کرنے کے لیے جبکہ ڈبل '==' برابری چیک کرنے کے لیے استعمال ہوتا ہے۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Lahore",
+        year: "2025",
+        session: "First Annual",
+        frequency: 5,
+        boardsAppeared: ["BISE Lahore", "BISE Rawalpindi", "BISE Faisalabad"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "CSC10-002",
+        subject: "computer10",
+        chapter: "Entrepreneurship & Business Planning",
+        topic: "Business Plan Components",
+        qType: "short",
+        difficulty: "Moderate",
+        marks: 2,
+        q_en: "What is a Business Plan and why is market research essential before launching a digital product?",
+        q_ur: "بزنس پلان کیا ہے اور کسی ڈیجیٹل پراڈکٹ کو لانچ کرنے سے پہلے مارکیٹ ریسرچ کیوں ضروری ہے؟",
+        modelAns_en: "A Business Plan is a formal written document outlining business goals, target audience, revenue model, and operational strategy. Market research helps validate customer demand, identify competitors, and minimize financial risk before investing resources.",
+        modelAns_ur: "بزنس پلان ایک باقاعدہ دستاویز ہے جس میں کاروبار کے اہداف، صارفین، آمدنی کے ذرائع اور حکمت عملی درج ہوتی ہے۔ مارکیٹ ریسرچ سے صارفین کی طلب کا اندازہ ہوتا ہے اور مالی نقصان کا خطرہ کم ہوتا ہے۔",
+        rubric_en: "1 Mark: Definition of Business Plan | 1 Mark: Importance of market research.",
+        sourceType: "Official Model Paper Question",
+        board: "PCTB Official Model",
+        year: "2025",
+        session: "First Annual",
+        frequency: 3,
+        boardsAppeared: ["BISE Lahore", "BISE Gujranwala"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "PST10-001",
+        subject: "pakstudies10",
+        chapter: "History of Pakistan (1971–Present)",
+        topic: "1973 Constitution",
+        qType: "mcq",
+        difficulty: "Easy",
+        marks: 1,
+        q_en: "The Constitution of the Islamic Republic of Pakistan 1973 was enforced on:",
+        q_ur: "اسلامی جمہوریہ پاکستان کا 1973ء کا آئین کب نافذ ہوا؟",
+        options_en: ["23 March 1973", "14 August 1973", "12 April 1973", "6 September 1973"],
+        options_ur: ["23 مارچ 1973ء", "14 اگست 1973ء", "12 اپریل 1973ء", "6 ستمبر 1973ء"],
+        answerIndex: 1,
+        exp_en: "The 1973 Constitution was passed on 10 April 1973, authenticated on 12 April, and enforced on 14 August 1973.",
+        exp_ur: "1973ء کا آئین 14 اگست 1973ء کو ملک بھر میں نافذ کیا گیا۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Bahawalpur",
+        year: "2024",
+        session: "First Annual",
+        frequency: 7,
+        boardsAppeared: ["BISE Bahawalpur", "BISE Lahore", "BISE Multan", "BISE Rawalpindi", "BISE DG Khan"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "ENG10-001",
+        subject: "english10",
+        chapter: "Hazrat Muhammad (ﷺ) an Embodiment of Justice",
+        topic: "Textual Comprehension & Vocabulary",
+        qType: "mcq",
+        difficulty: "Easy",
+        marks: 1,
+        q_en: "The word 'equitable' in Unit 1 means:",
+        q_ur: "سبق نمبر 1 میں لفظ 'equitable' کا درست مفہوم کیا ہے؟",
+        options_en: ["Unfair", "Fair and just", "Secret", "Delayed"],
+        options_ur: ["ناانصافی", "منصفانہ اور عادلانہ", "خفیہ", "تاخیر شدہ"],
+        answerIndex: 1,
+        exp_en: "Equitable means fair, impartial, and just in dealing with all people.",
+        exp_ur: "Equitable کے معنی منصفانہ اور انصاف پر مبنی ہیں۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Sargodha",
+        year: "2024",
+        session: "First Annual",
+        frequency: 5,
+        boardsAppeared: ["BISE Sargodha", "BISE Lahore", "BISE Faisalabad"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "URD10-001",
+        subject: "urdu10",
+        chapter: "مرزا محمد سعید",
+        topic: "نثری اسباق اور مصنفین",
+        qType: "mcq",
+        difficulty: "Easy",
+        marks: 1,
+        q_en: "سبق 'مرزا محمد سعید' کے مصنف کون ہیں؟",
+        q_ur: "سبق 'مرزا محمد سعید' کے مصنف کون ہیں؟",
+        options_en: ["شاہد احمد دہلوی", "مولانا صلاح الدین احمد", "رشید احمد صدیقی", "پطرس بخاری"],
+        options_ur: ["شاہد احمد دہلوی", "مولانا صلاح الدین احمد", "رشید احمد صدیقی", "پطرس بخاری"],
+        answerIndex: 0,
+        exp_en: "یہ خاکہ شاہد احمد دہلوی کی تصنیف 'گنجینہ گوہر' سے ماخوذ ہے۔",
+        exp_ur: "یہ خاکہ شاہد احمد دہلوی کی تصنیف 'گنجینہ گوہر' سے ماخوذ ہے۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE Lahore",
+        year: "2024",
+        session: "First Annual",
+        frequency: 6,
+        boardsAppeared: ["BISE Lahore", "BISE Multan", "BISE Gujranwala", "BISE Sahiwal"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "GMT10-001",
+        subject: "genmath10",
+        chapter: "Algebraic Formulas and Applications",
+        topic: "Algebraic Identities",
+        qType: "mcq",
+        difficulty: "Easy",
+        marks: 1,
+        q_en: "(a + b)² + (a - b)² is equal to:",
+        q_ur: "(a + b)² + (a - b)² کس کے برابر ہوتا ہے؟",
+        options_en: ["4ab", "2(a² + b²)", "a² - b²", "2ab"],
+        options_ur: ["4ab", "2(a² + b²)", "a² - b²", "2ab"],
+        answerIndex: 1,
+        exp_en: "(a² + 2ab + b²) + (a² - 2ab + b²) = 2a² + 2b² = 2(a² + b²).",
+        exp_ur: "دونوں فارمولوں کو جمع کرنے سے +2ab اور -2ab کٹ جاتے ہیں اور 2(a² + b²) حاصل ہوتا ہے۔",
+        sourceType: "Verified Past Paper Question",
+        board: "BISE DG Khan",
+        year: "2023",
+        session: "First Annual",
+        frequency: 5,
+        boardsAppeared: ["BISE DG Khan", "BISE Multan", "BISE Lahore"],
+        syllabusStatus: "Current (2025-26)"
+    },
+    {
+        id: "HIST10-001",
+        subject: "computer10",
+        chapter: "Historical Pre-2025 Archive",
+        topic: "Legacy GW-BASIC Graphics",
+        qType: "mcq",
+        difficulty: "Easy",
+        marks: 1,
+        q_en: "[Historical Archive] Which statement was used to draw a circle in legacy GW-BASIC?",
+        q_ur: "[تاریخی ریکارڈ] پرانے نصاب کی GW-BASIC میں دائرہ بنانے کے لیے کون سی سٹیٹمنٹ استعمال ہوتی تھی؟",
+        options_en: ["LINE", "CIRCLE", "PSET", "DRAW"],
+        options_ur: ["LINE", "CIRCLE", "PSET", "DRAW"],
+        answerIndex: 1,
+        exp_en: "Archived for historical reference only. Excluded from current Class 10 Computer Science & Entrepreneurship syllabus.",
+        exp_ur: "یہ سوال صرف تاریخی ریکارڈ کے طور پر محفوظ ہے اور موجودہ نصاب میں شامل نہیں ہے۔",
+        sourceType: "Historical Archive (Pre-2025)",
+        board: "BISE Lahore",
+        year: "2022",
+        session: "First Annual",
+        frequency: 4,
+        boardsAppeared: ["BISE Lahore"],
+        syllabusStatus: "Historical / Excluded from Current Syllabus"
+    }
+];
+
+let state = {
+    lang: "en",
+    view: "home",
+    student: {
+        name: "Guest Student",
+        group: "science",
+        sciElective: "biology10",
+        artsElectives: ["civics10", "education10"],
+        medium: "en"
+    },
+    questions: [],
+    history: [],
+    wrongNotebook: [],
+    bookmarks: [],
+    activeQuiz: null
+};
+
+let quizTimerInterval = null;
+
+function initApp() {
+    const saved = localStorage.getItem("uks_class10_state_v1");
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            state = { ...state, ...parsed, activeQuiz: null };
+        } catch (e) { console.error(e); }
+    }
+    if (!state.questions || state.questions.length === 0) {
+        state.questions = [...DEFAULT_QUESTIONS];
+    }
+    applyLanguageDirection();
+    updateHeader();
+    render();
+}
+
+function saveState() {
+    const toSave = { ...state, activeQuiz: null };
+    localStorage.setItem("uks_class10_state_v1", JSON.stringify(toSave));
+}
+
+function toggleLanguage() {
+    state.lang = state.lang === "en" ? "ur" : "en";
+    applyLanguageDirection();
+    saveState();
+    render();
+}
+
+function applyLanguageDirection() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ur" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (TRANSLATIONS[state.lang][key]) {
+            el.textContent = TRANSLATIONS[state.lang][key];
+        }
+    });
+}
+
+function updateHeader() {
+    document.getElementById("hdr-student").textContent = state.student.name;
+}
+
+function t(key) {
+    return TRANSLATIONS[state.lang][key] || key;
+}
+
+function getSubName(sub) {
+    return state.lang === "ur" ? sub.name_ur : sub.name_en;
+}
+
+function getStudentSubjects() {
+    const compulsory = SUBJECTS_CATALOG.filter(s => s.group === "both");
+    if (state.student.group === "science") {
+        const sciCore = SUBJECTS_CATALOG.filter(s => s.group === "science" && s.type === "core");
+        const sciElec = SUBJECTS_CATALOG.filter(s => s.id === state.student.sciElective);
+        return [...compulsory, ...sciCore, ...sciElec];
+    } else {
+        const artsCore = SUBJECTS_CATALOG.filter(s => s.group === "arts" && s.type === "core");
+        const artsElec = SUBJECTS_CATALOG.filter(s => state.student.artsElectives.includes(s.id));
+        return [...compulsory, ...artsCore, ...artsElec];
+    }
+}
+
+function navigate(viewName) {
+    if (viewName !== "quiz" && quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+    }
+    state.view = viewName;
+    document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+    });
+    window.scrollTo(0, 0);
+    render();
+}
+
+function render() {
+    const root = document.getElementById("app-root");
+    switch (state.view) {
+        case "home": root.innerHTML = renderHome(); break;
+        case "profile": root.innerHTML = renderProfile(); break;
+        case "subject": root.innerHTML = renderSubjectDetail(); break;
+        case "quiz": root.innerHTML = renderQuiz(); break;
+        case "result": root.innerHTML = renderResult(); break;
+        case "past_papers": root.innerHTML = renderPastPapers(); break;
+        case "notebook": root.innerHTML = renderNotebook(); break;
+        case "bookmarks": root.innerHTML = renderBookmarks(); break;
+        case "paper_gen": root.innerHTML = renderPaperGenerator(); break;
+        case "analytics": root.innerHTML = renderAnalytics(); break;
+        case "dashboard": root.innerHTML = renderDashboard(); break;
+        case "admin": root.innerHTML = renderAdmin(); break;
+        default: root.innerHTML = renderHome();
+    }
+    applyLanguageDirection();
+}
+
+function renderHome() {
+    const mySubjects = getStudentSubjects();
+    return `
+        <div class="hero-banner">
+            <span class="hero-badge">CLASS 10 • PCTB / NCP (SNC) • PUNJAB BOARDS</span>
+            <h2>${t("hero_title")}</h2>
+            <div class="hero-tagline">${t("hero_tagline")}</div>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">${t("syllabus_note")}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="startSpecialQuiz('daily')">⚡ ${t("daily_challenge")}</button>
+                <button class="btn btn-secondary btn-sm" onclick="navigate('profile')">🎯 ${t("select_combo")}</button>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card group-card card-clickable" onclick="selectQuickGroup('science')">
+                <div class="flex-between">
+                    <h3 style="color:var(--primary);">🔬 ${t("sci_group")}</h3>
+                    ${state.student.group === 'science' ? '<span class="badge badge-green">Active</span>' : ''}
+                </div>
+                <p style="font-size:13px; color:var(--muted); margin-top:6px;">${t("sci_desc")}</p>
+            </div>
+            <div class="card group-card arts card-clickable" onclick="selectQuickGroup('arts')">
+                <div class="flex-between">
+                    <h3 style="color:var(--secondary);">📚 ${t("arts_group")}</h3>
+                    ${state.student.group === 'arts' ? '<span class="badge badge-green">Active</span>' : ''}
+                </div>
+                <p style="font-size:13px; color:var(--muted); margin-top:6px;">${t("arts_desc")}</p>
+            </div>
+        </div>
+
+        <h3 class="mb-2" style="font-size:16px;">Class 10 Board Exam Modules</h3>
+        <div class="grid-3">
+            <div class="card feature-card card-clickable" onclick="navigate('past_papers')">
+                <span class="feature-icon">🏛️</span>
+                <div class="feature-title">Previous 5 Years' Papers</div>
+                <div class="feature-sub">All 9 Punjab BISEs (2022–26)</div>
+            </div>
+            <div class="card feature-card card-clickable" onclick="startSpecialQuiz('repeated')">
+                <span class="feature-icon">🔁</span>
+                <div class="feature-title">${t("repeated_qs")}</div>
+                <div class="feature-sub">High-Frequency Verified</div>
+            </div>
+            <div class="card feature-card card-clickable" onclick="navigate('paper_gen')">
+                <span class="feature-icon">🖨️</span>
+                <div class="feature-title">${t("paper_gen")}</div>
+                <div class="feature-sub">Official Pattern Builder</div>
+            </div>
+            <div class="card feature-card card-clickable" onclick="navigate('notebook')">
+                <span class="feature-icon">📓</span>
+                <div class="feature-title">Wrong Notebook (${state.wrongNotebook.length})</div>
+                <div class="feature-sub">Auto-Saved Mistakes</div>
+            </div>
+            <div class="card feature-card card-clickable" onclick="navigate('bookmarks')">
+                <span class="feature-icon">🔖</span>
+                <div class="feature-title">${t("bookmarks")} (${state.bookmarks.length})</div>
+                <div class="feature-sub">Saved Notes & Formulas</div>
+            </div>
+            <div class="card feature-card card-clickable" onclick="navigate('analytics')">
+                <span class="feature-icon">📈</span>
+                <div class="feature-title">${t("analytics")}</div>
+                <div class="feature-sub">Board Frequency Stats</div>
+            </div>
+        </div>
+
+        <div class="flex-between mb-2">
+            <h3 style="font-size:16px;">Your Class 10 Subjects (${state.student.group.toUpperCase()})</h3>
+            <button class="btn btn-outline btn-sm" onclick="navigate('profile')">Change Combination</button>
+        </div>
+        <div class="grid-2">
+            ${mySubjects.map(sub => {
+                const qCount = state.questions.filter(q => q.subject === sub.id && q.syllabusStatus.startsWith("Current")).length;
+                return `
+                <div class="card card-clickable" onclick="openSubject('${sub.id}')">
+                    <div class="flex-between">
+                        <div>
+                            <span class="badge badge-blue">${sub.code}</span>
+                            <span class="badge badge-amber">${sub.totalMarks} Marks</span>
+                            <h4 style="margin-top:4px; font-size:16px;">${getSubName(sub)}</h4>
+                        </div>
+                        <span style="font-size:20px;">➡️</span>
+                    </div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:8px;">
+                        ${sub.chapters.length} Chapters • ${qCount} Verified Questions Indexed
+                    </div>
+                </div>
+                `;
+            }).join("")}
+        </div>
+    `;
+}
+
+function selectQuickGroup(grp) {
+    state.student.group = grp;
+    saveState();
+    render();
+}
+
+function renderProfile() {
+    const artsElectivesList = SUBJECTS_CATALOG.filter(s => s.type === "elective_arts");
+    return `
+        <div class="card">
+            <h2 class="mb-2">Class 10 Student Profile & Subject Combination</h2>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Configure your exact Class 10 board examination combination according to the Punjab Curriculum & Textbook Board (PCTB) scheme.</p>
+            
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" id="prof-name" value="${state.student.name}">
+            </div>
+
+            <div class="form-group">
+                <label>Examination Group</label>
+                <select id="prof-group" onchange="toggleGroupFields()">
+                    <option value="science" ${state.student.group === 'science' ? 'selected' : ''}>Science Group (Class 10)</option>
+                    <option value="arts" ${state.student.group === 'arts' ? 'selected' : ''}>Arts / Humanities Group (Class 10)</option>
+                </select>
+            </div>
+
+            <div id="sci-options" class="${state.student.group === 'science' ? '' : 'hidden'}">
+                <div class="form-group">
+                    <label>Science Elective Subject (Biology OR Computer Science & Entrepreneurship)</label>
+                    <select id="prof-sci-elec">
+                        <option value="biology10" ${state.student.sciElective === 'biology10' ? 'selected' : ''}>Biology (Medical / General Science Track)</option>
+                        <option value="computer10" ${state.student.sciElective === 'computer10' ? 'selected' : ''}>Computer Science & Entrepreneurship</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="arts-options" class="${state.student.group === 'arts' ? '' : 'hidden'}">
+                <div class="form-group">
+                    <label>Select Two Humanities Elective Subjects</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        ${artsElectivesList.map(el => `
+                            <label style="display:flex; align-items:center; gap:6px; font-weight:normal; background:#f8fafc; padding:8px; border-radius:6px; border:1px solid var(--border);">
+                                <input type="checkbox" name="arts_elec" value="${el.id}" style="width:auto;" ${state.student.artsElectives.includes(el.id) ? 'checked' : ''}>
+                                ${getSubName(el)}
+                            </label>
+                        `).join("")}
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="saveProfile()">Save Combination & Return Home</button>
+        </div>
+    `;
+}
+
+function toggleGroupFields() {
+    const grp = document.getElementById("prof-group").value;
+    document.getElementById("sci-options").classList.toggle("hidden", grp !== "science");
+    document.getElementById("arts-options").classList.toggle("hidden", grp !== "arts");
+}
+
+function saveProfile() {
+    state.student.name = document.getElementById("prof-name").value.trim() || "Student";
+    state.student.group = document.getElementById("prof-group").value;
+    if (state.student.group === "science") {
+        state.student.sciElective = document.getElementById("prof-sci-elec").value;
+    } else {
+        const checked = Array.from(document.querySelectorAll('input[name="arts_elec"]:checked')).map(c => c.value);
+        state.student.artsElectives = checked.length > 0 ? checked.slice(0, 2) : ["civics10", "education10"];
+    }
+    updateHeader();
+    saveState();
+    navigate("home");
+}
+
+let selectedSubjectId = "physics10";
+function openSubject(subId) {
+    selectedSubjectId = subId;
+    navigate("subject");
+}
+
+function renderSubjectDetail() {
+    const sub = SUBJECTS_CATALOG.find(s => s.id === selectedSubjectId) || SUBJECTS_CATALOG[0];
+    const subQuestions = state.questions.filter(q => q.subject === sub.id && q.syllabusStatus.startsWith("Current"));
+
+    return `
+        <button class="btn btn-outline btn-sm mb-2" onclick="navigate('home')">← Back to Subjects</button>
+        <div class="card mb-2">
+            <div class="flex-between">
+                <div>
+                    <span class="badge badge-blue">${sub.code}</span>
+                    <span class="badge badge-green">Current Class 10 Syllabus</span>
+                    <h2 style="margin-top:6px;">${getSubName(sub)}</h2>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-weight:800; color:var(--primary);">${sub.totalMarks} Marks</div>
+                    <div style="font-size:12px; color:var(--muted);">Board Time: ${sub.timeMins} Mins</div>
+                </div>
+            </div>
+
+            <div class="grid-3 mt-2">
+                <button class="btn btn-primary" onclick="startSubjectQuiz('${sub.id}', 'mock')">📝 Full Board Mock</button>
+                <button class="btn btn-secondary" onclick="startSubjectQuiz('${sub.id}', 'mixed')">🎲 Mixed Practice</button>
+                <button class="btn btn-accent" onclick="startSubjectQuiz('${sub.id}', 'repeated')">🔁 Repeated Qs</button>
+            </div>
+        </div>
+
+        <div class="card mb-2">
+            <h3 class="mb-2" style="font-size:15px;">Custom Chapter & Topic Test (Modes 1 & 2)</h3>
+            <div class="grid-3">
+                <div>
+                    <label>Chapter</label>
+                    <select id="flt-chap">
+                        <option value="ALL">All Chapters (Full Syllabus Revision)</option>
+                        ${sub.chapters.map(c => `<option value="${c}">${c}</option>`).join("")}
+                    </select>
+                </div>
+                <div>
+                    <label>Question Type</label>
+                    <select id="flt-type">
+                        <option value="ALL">All Types (MCQ + Subjective)</option>
+                        <option value="mcq">Objective MCQs Only</option>
+                        <option value="short">Short Questions</option>
+                        <option value="numerical">Numericals / Long</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Difficulty</label>
+                    <select id="flt-diff">
+                        <option value="ALL">All Levels</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="Hard">Conceptual / Hard</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="startFilteredSubjectQuiz('${sub.id}')">Start Practice Test</button>
+        </div>
+
+        <h3 class="mb-2" style="font-size:16px;">Approved Textbook Chapters</h3>
+        ${sub.chapters.map((chap, idx) => {
+            const cQs = subQuestions.filter(q => q.chapter === chap);
+            return `
+                <div class="card mb-2 flex-between">
+                    <div>
+                        <span class="badge badge-purple">Chapter ${idx + 1}</span>
+                        <strong style="font-size:15px;">${chap}</strong>
+                        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Verified Questions Indexed: ${cQs.length}</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="startChapterQuiz('${sub.id}', '${chap.replace(/'/g, "\'")}')">Practice Chapter</button>
+                </div>
+            `;
+        }).join("")}
+    `;
+}
+
+function startChapterQuiz(subId, chapter) {
+    let pool = state.questions.filter(q => q.subject === subId && q.chapter === chapter && q.syllabusStatus.startsWith("Current"));
+    if (pool.length === 0) pool = state.questions.filter(q => q.subject === subId && q.syllabusStatus.startsWith("Current"));
+    launchQuiz(`${chapter} – Chapter Test`, "Chapter-wise", pool, 15);
+}
+
+function startFilteredSubjectQuiz(subId) {
+    const chap = document.getElementById("flt-chap").value;
+    const type = document.getElementById("flt-type").value;
+    const diff = document.getElementById("flt-diff").value;
+
+    let pool = state.questions.filter(q => q.subject === subId && q.syllabusStatus.startsWith("Current"));
+    if (chap !== "ALL") pool = pool.filter(q => q.chapter === chap);
+    if (type !== "ALL") pool = pool.filter(q => q.qType === type);
+    if (diff !== "ALL") pool = pool.filter(q => q.difficulty === diff);
+
+    if (pool.length === 0) {
+        alert("No questions match this exact filter yet. Loading all subject questions.");
+        pool = state.questions.filter(q => q.subject === subId);
+    }
+    launchQuiz("Filtered Practice Test", "Topic/Filtered", pool, 20);
+}
+
+function startSubjectQuiz(subId, mode) {
+    let pool = state.questions.filter(q => q.subject === subId && q.syllabusStatus.startsWith("Current"));
+    if (mode === "repeated") {
+        pool = pool.filter(q => (q.frequency || 1) >= 4);
+    }
+    if (pool.length === 0) pool = state.questions.filter(q => q.subject === subId);
+    const sub = SUBJECTS_CATALOG.find(s => s.id === subId);
+    const mins = mode === "mock" ? sub.timeMins : 20;
+    launchQuiz(`${getSubName(sub)} – ${mode.toUpperCase()}`, mode, pool, mins);
+}
+
+function startSpecialQuiz(mode) {
+    const mySubIds = getStudentSubjects().map(s => s.id);
+    let pool = state.questions.filter(q => mySubIds.includes(q.subject) && q.syllabusStatus.startsWith("Current"));
+    if (mode === "repeated") {
+        pool = pool.filter(q => (q.frequency || 1) >= 5);
+    }
+    if (pool.length === 0) pool = state.questions.filter(q => q.syllabusStatus.startsWith("Current"));
+    launchQuiz(mode === "daily" ? "Class 10 Daily Challenge" : "Repeated Board Questions Test", mode, pool.slice(0, 10), 15);
+}
+
+function launchQuiz(title, mode, questionsPool, durationMins = 15) {
+    if (!questionsPool || questionsPool.length === 0) {
+        alert("No questions available in this section.");
+        return;
+    }
+    state.activeQuiz = {
+        title,
+        mode,
+        questions: questionsPool,
+        index: 0,
+        answers: {},
+        checked: {},
+        secondsLeft: durationMins * 60
+    };
+    if (quizTimerInterval) clearInterval(quizTimerInterval);
+    quizTimerInterval = setInterval(() => {
+        if (!state.activeQuiz) return;
+        state.activeQuiz.secondsLeft--;
+        const timerEl = document.getElementById("quiz-timer-display");
+        if (timerEl) {
+            const m = Math.floor(Math.max(0, state.activeQuiz.secondsLeft) / 60);
+            const s = Math.max(0, state.activeQuiz.secondsLeft) % 60;
+            timerEl.textContent = `⏱️ ${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+        if (state.activeQuiz.secondsLeft <= 0) {
+            clearInterval(quizTimerInterval);
+            completeQuiz();
+        }
+    }, 1000);
+    navigate("quiz");
+}
+
+function renderQuiz() {
+    const qz = state.activeQuiz;
+    if (!qz) return renderHome();
+
+    const q = qz.questions[qz.index];
+    const total = qz.questions.length;
+    const pct = Math.round(((qz.index + 1) / total) * 100);
+    const isChecked = !!qz.checked[qz.index];
+    const userAns = qz.answers[qz.index];
+    const isBookmarked = state.bookmarks.includes(q.id);
+
+    const m = Math.floor(Math.max(0, qz.secondsLeft) / 60);
+    const s = Math.max(0, qz.secondsLeft) % 60;
+
+    const questionText = state.lang === "ur" ? (q.q_ur || q.q_en) : q.q_en;
+    const options = state.lang === "ur" ? (q.options_ur || q.options_en) : q.options_en;
+    const explanation = state.lang === "ur" ? (q.exp_ur || q.exp_en) : q.exp_en;
+    const modelAns = state.lang === "ur" ? (q.modelAns_ur || q.modelAns_en) : q.modelAns_en;
+
+    return `
+        <div class="quiz-header">
+            <div>
+                <strong style="font-size:15px;">${qz.title}</strong>
+                <div style="font-size:12px; color:var(--muted);">Question ${qz.index + 1} of ${total}</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+                <span class="timer-pill" id="quiz-timer-display">⏱️ ${m}:${s < 10 ? '0' : ''}${s}</span>
+                <button class="btn btn-outline btn-sm" onclick="toggleBookmark('${q.id}')">
+                    ${isBookmarked ? '🔖 Saved' : '📑 Bookmark'}
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="navigate('home')">Exit</button>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" style="width:${pct}%"></div>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <div class="q-meta">
+                <span class="badge badge-blue">${q.chapter}</span>
+                <span class="badge badge-purple">${q.qType.toUpperCase()} • ${q.marks} Mark(s)</span>
+                <span class="badge badge-amber">Appeared in ${q.frequency || 1} verified papers</span>
+                <span class="badge ${q.syllabusStatus.startsWith('Current') ? 'badge-green' : 'badge-red'}">${q.syllabusStatus}</span>
+            </div>
+
+            <div class="q-text">${questionText}</div>
+
+            ${q.qType === "mcq" ? `
+                <div>
+                    ${options.map((opt, idx) => {
+                        let cls = "option-btn";
+                        if (isChecked) {
+                            if (idx === q.answerIndex) cls += " correct";
+                            else if (idx === userAns) cls += " wrong";
+                        } else if (userAns === idx) {
+                            cls += " selected";
+                        }
+                        const letters = ["A", "B", "C", "D"];
+                        return `
+                            <button class="${cls}" ${isChecked ? 'disabled' : ''} onclick="selectMcqOption(${idx})">
+                                <span class="opt-letter">${letters[idx]}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+            ` : `
+                <div class="form-group">
+                    <label>Write Your Practice Answer (Board Examination Format):</label>
+                    <textarea rows="4" id="subj-input" placeholder="Write definition, given data, formula, or step-by-step solution..." ${isChecked ? 'disabled' : ''}>${userAns || ''}</textarea>
+                </div>
+            `}
+
+            ${!isChecked ? `
+                <button class="btn btn-primary btn-block mt-2" onclick="checkCurrentAnswer()">${t("submit_ans")}</button>
+            ` : `
+                <div class="explanation-box">
+                    <strong>${t("explanation")}</strong>
+                    <p style="margin-top:4px; white-space:pre-line;">${q.qType === 'mcq' ? explanation : modelAns}</p>
+                    ${q.rubric_en ? `<div class="rubric-box"><strong>Marking Rubric (Practice Self-Assessment – Not Official Board Marking):</strong><br>${q.rubric_en}</div>` : ''}
+                    <div style="margin-top:10px; font-size:12px; color:var(--muted); border-top:1px solid #bbf7d0; padding-top:6px;">
+                        <strong>${t("source_meta")}</strong> ${q.sourceType} | ${q.board} (${q.year} ${q.session}) | Boards: ${(q.boardsAppeared || [q.board]).join(", ")}
+                    </div>
+                </div>
+                <button class="btn btn-secondary btn-block mt-2" onclick="nextQuizQuestion()">
+                    ${qz.index + 1 < total ? t("next_q") + " ➡️" : t("finish_test") + " 🏆"}
+                </button>
+            `}
+        </div>
+    `;
+}
+
+function selectMcqOption(idx) {
+    state.activeQuiz.answers[state.activeQuiz.index] = idx;
+    render();
+}
+
+function checkCurrentAnswer() {
+    const qz = state.activeQuiz;
+    const q = qz.questions[qz.index];
+
+    if (q.qType === "mcq") {
+        const chosen = qz.answers[qz.index];
+        if (chosen === undefined) {
+            alert("Please select an option first.");
+            return;
+        }
+        if (chosen !== q.answerIndex) {
+            recordWrongAnswer(q.id, chosen);
+        } else {
+            removeFromWrongNotebook(q.id);
+        }
+    } else {
+        const txt = document.getElementById("subj-input").value;
+        qz.answers[qz.index] = txt;
+    }
+
+    qz.checked[qz.index] = true;
+    saveState();
+    render();
+}
+
+function nextQuizQuestion() {
+    const qz = state.activeQuiz;
+    if (qz.index + 1 < qz.questions.length) {
+        qz.index++;
+        render();
+    } else {
+        completeQuiz();
+    }
+}
+
+function completeQuiz() {
+    if (quizTimerInterval) clearInterval(quizTimerInterval);
+    const qz = state.activeQuiz;
+    let correct = 0;
+    let totalCount = 0;
+
+    qz.questions.forEach((q, idx) => {
+        totalCount++;
+        if (q.qType === "mcq") {
+            if (qz.answers[idx] === q.answerIndex) correct++;
+        } else {
+            if ((qz.answers[idx] || "").trim().length > 5) correct++;
+        }
+    });
+
+    state.history.unshift({
+        date: new Date().toLocaleDateString(),
+        title: qz.title,
+        subject: qz.questions[0]?.subject || "mixed",
+        score: correct,
+        total: totalCount
+    });
+
+    saveState();
+    navigate("result");
+}
+
+function renderResult() {
+    const latest = state.history[0];
+    if (!latest) return renderHome();
+    const pct = Math.round((latest.score / latest.total) * 100);
+
+    return `
+        <div class="card" style="text-align:center; padding:28px 16px;">
+            <div style="font-size:48px;">${pct >= 70 ? '🏆' : '📘'}</div>
+            <h2 style="color:var(--primary); margin-top:8px;">UKS ACADEMY – Class 10 Result Card</h2>
+            <p style="color:var(--muted);">${latest.title}</p>
+            
+            <div class="stat-grid mt-2">
+                <div class="stat-card">
+                    <div class="stat-val">${latest.score}/${latest.total}</div>
+                    <div class="stat-lbl">Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" style="color:${pct >= 60 ? 'var(--success)' : 'var(--danger)'}">${pct}%</div>
+                    <div class="stat-lbl">Percentage</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">${state.wrongNotebook.length}</div>
+                    <div class="stat-lbl">In Mistake Notebook</div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+                <button class="btn btn-primary" onclick="navigate('home')">Return Home</button>
+                <button class="btn btn-outline" onclick="navigate('notebook')">Review Wrong Answers</button>
+                <button class="btn btn-secondary" onclick="navigate('dashboard')">View Full Dashboard</button>
+            </div>
+        </div>
+    `;
+}
+
+function renderPastPapers() {
+    const fBoard = document.getElementById("pp-board")?.value || "ALL";
+    const fYear = document.getElementById("pp-year")?.value || "ALL";
+    const fSub = document.getElementById("pp-sub")?.value || "ALL";
+
+    let list = state.questions;
+    if (fBoard !== "ALL") list = list.filter(q => q.board === fBoard || (q.boardsAppeared && q.boardsAppeared.includes(fBoard)));
+    if (fYear !== "ALL") list = list.filter(q => q.year === fYear);
+    if (fSub !== "ALL") list = list.filter(q => q.subject === fSub);
+
+    return `
+        <div class="card mb-2">
+            <h2>Previous Five Years' Punjab Board Papers (Class 10)</h2>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Filter verified questions across all 9 Punjab BISE boards (2022–2026). Historical pre-2025 excluded topics are clearly identified.</p>
+            
+            <div class="grid-3">
+                <div>
+                    <label>Punjab BISE Board</label>
+                    <select id="pp-board" onchange="render()">
+                        <option value="ALL">All 9 Punjab Boards</option>
+                        ${PUNJAB_BOARDS.map(b => `<option value="${b}" ${fBoard === b ? 'selected' : ''}>${b}</option>`).join("")}
+                    </select>
+                </div>
+                <div>
+                    <label>Examination Year</label>
+                    <select id="pp-year" onchange="render()">
+                        <option value="ALL">All Years (2022–2026)</option>
+                        <option value="2026" ${fYear === '2026' ? 'selected' : ''}>2026</option>
+                        <option value="2025" ${fYear === '2025' ? 'selected' : ''}>2025</option>
+                        <option value="2024" ${fYear === '2024' ? 'selected' : ''}>2024</option>
+                        <option value="2023" ${fYear === '2023' ? 'selected' : ''}>2023</option>
+                        <option value="2022" ${fYear === '2022' ? 'selected' : ''}>2022</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Subject</label>
+                    <select id="pp-sub" onchange="render()">
+                        <option value="ALL">All Subjects</option>
+                        ${SUBJECTS_CATALOG.map(s => `<option value="${s.id}" ${fSub === s.id ? 'selected' : ''}>${getSubName(s)}</option>`).join("")}
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="launchFilteredPastPaperQuiz()">Practice Current-Syllabus Filtered Questions</button>
+        </div>
+
+        ${list.map(q => `
+            <div class="card mb-2">
+                <div class="q-meta">
+                    <span class="badge badge-blue">${q.board} (${q.year} ${q.session})</span>
+                    <span class="badge badge-amber">Appeared in ${q.frequency} verified papers</span>
+                    <span class="badge ${q.syllabusStatus.startsWith('Current') ? 'badge-green' : 'badge-red'}">${q.syllabusStatus}</span>
+                </div>
+                <div style="font-weight:700; margin-bottom:6px;">${state.lang === 'ur' ? (q.q_ur || q.q_en) : q.q_en}</div>
+                <div style="font-size:13px; color:var(--success); background:#f0fdf4; padding:8px; border-radius:6px;">
+                    <strong>Answer / Key:</strong> ${q.qType === 'mcq' ? (state.lang === 'ur' ? q.options_ur[q.answerIndex] : q.options_en[q.answerIndex]) : (state.lang === 'ur' ? q.modelAns_ur : q.modelAns_en)}
+                </div>
+            </div>
+        `).join("")}
+    `;
+}
+
+function launchFilteredPastPaperQuiz() {
+    const fBoard = document.getElementById("pp-board").value;
+    const fYear = document.getElementById("pp-year").value;
+    const fSub = document.getElementById("pp-sub").value;
+    let list = state.questions.filter(q => q.syllabusStatus.startsWith("Current"));
+    if (fBoard !== "ALL") list = list.filter(q => q.board === fBoard || (q.boardsAppeared && q.boardsAppeared.includes(fBoard)));
+    if (fYear !== "ALL") list = list.filter(q => q.year === fYear);
+    if (fSub !== "ALL") list = list.filter(q => q.subject === fSub);
+    launchQuiz("Class 10 Past Papers Practice", "Past-Paper", list, 20);
+}
+
+function recordWrongAnswer(qId, wrongAns) {
+    const existing = state.wrongNotebook.find(item => item.qId === qId);
+    if (existing) {
+        existing.wrongCount++;
+        existing.lastWrongAns = wrongAns;
+    } else {
+        state.wrongNotebook.push({ qId, wrongCount: 1, lastWrongAns: wrongAns });
+    }
+}
+
+function removeFromWrongNotebook(qId) {
+    state.wrongNotebook = state.wrongNotebook.filter(item => item.qId !== qId);
+}
+
+function toggleBookmark(qId) {
+    if (state.bookmarks.includes(qId)) {
+        state.bookmarks = state.bookmarks.filter(id => id !== qId);
+    } else {
+        state.bookmarks.push(qId);
+    }
+    saveState();
+    render();
+}
+
+function renderNotebook() {
+    const wrongQs = state.wrongNotebook.map(entry => ({
+        entry,
+        q: state.questions.find(item => item.id === entry.qId)
+    })).filter(x => x.q);
+
+    return `
+        <div class="card mb-2 flex-between">
+            <div>
+                <h2>📓 Wrong Answer Notebook</h2>
+                <p style="font-size:13px; color:var(--muted);">Every incorrectly answered question is saved here automatically across all Class 10 subjects.</p>
+            </div>
+            ${wrongQs.length > 0 ? `<button class="btn btn-primary" onclick="retakeWrongQuestions()">Retake All Wrong (${wrongQs.length})</button>` : ''}
+        </div>
+
+        ${wrongQs.length === 0 ? `<div class="card" style="text-align:center; padding:30px;">🎉 No wrong answers pending! Attempt any test to track weak concepts.</div>` : wrongQs.map(({ entry, q }) => `
+            <div class="card mb-2">
+                <div class="flex-between mb-2">
+                    <span class="badge badge-red">Missed ${entry.wrongCount} time(s)</span>
+                    <span class="badge badge-blue">${q.chapter}</span>
+                </div>
+                <div style="font-weight:700; margin-bottom:8px;">${state.lang === 'ur' ? (q.q_ur || q.q_en) : q.q_en}</div>
+                <div style="font-size:13px; color:var(--success);">
+                    <strong>Correct Answer:</strong> ${q.qType === 'mcq' ? q.options_en[q.answerIndex] : q.modelAns_en}
+                </div>
+                <div style="font-size:12px; color:var(--muted); margin-top:4px;">${q.exp_en || ''}</div>
+            </div>
+        `).join("")}
+    `;
+}
+
+function retakeWrongQuestions() {
+    const pool = state.wrongNotebook.map(e => state.questions.find(q => q.id === e.qId)).filter(Boolean);
+    launchQuiz("Class 10 Weak Areas Mastery Retake", "Weak Areas", pool, 15);
+}
+
+function renderBookmarks() {
+    const savedQs = state.bookmarks.map(id => state.questions.find(q => q.id === id)).filter(Boolean);
+    return `
+        <div class="card mb-2 flex-between">
+            <div>
+                <h2>🔖 Formula & Revision Notebook</h2>
+                <p style="font-size:13px; color:var(--muted);">Your saved important definitions, theorems, equations, and MCQs.</p>
+            </div>
+            ${savedQs.length > 0 ? `<button class="btn btn-primary" onclick="launchQuiz('Saved Revision Test', 'Bookmarks', state.bookmarks.map(id => state.questions.find(q => q.id === id)).filter(Boolean), 15)">Practice Saved Questions</button>` : ''}
+        </div>
+        ${savedQs.length === 0 ? `<div class="card" style="text-align:center; padding:30px;">No saved items yet. Tap 'Bookmark' during any test to add questions here.</div>` : savedQs.map(q => `
+            <div class="card mb-2 flex-between">
+                <div>
+                    <span class="badge badge-blue">${q.chapter}</span>
+                    <div style="font-weight:700; margin-top:4px;">${state.lang === 'ur' ? (q.q_ur || q.q_en) : q.q_en}</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="toggleBookmark('${q.id}')">Remove</button>
+            </div>
+        `).join("")}
+    `;
+}
+
+function renderPaperGenerator() {
+    const selSub = document.getElementById("pg-sub")?.value || "physics10";
+    const subObj = SUBJECTS_CATALOG.find(s => s.id === selSub) || SUBJECTS_CATALOG[6];
+    const pool = state.questions.filter(q => q.subject === selSub && q.syllabusStatus.startsWith("Current"));
+    const mcqs = pool.filter(q => q.qType === "mcq");
+    const subjs = pool.filter(q => q.qType !== "mcq");
+
+    return `
+        <div class="card mb-2 no-print">
+            <h2>🖨️ Class 10 Board Paper Generator</h2>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Generate a printable Punjab Board-style practice examination paper with Objective, Subjective, and Answer Key.</p>
+            <div class="grid-2">
+                <div>
+                    <label>Select Subject</label>
+                    <select id="pg-sub" onchange="render()">
+                        ${SUBJECTS_CATALOG.map(s => `<option value="${s.id}" ${selSub === s.id ? 'selected' : ''}>${getSubName(s)}</option>`).join("")}
+                    </select>
+                </div>
+                <div style="display:flex; align-items:flex-end;">
+                    <button class="btn btn-primary btn-block" onclick="window.print()">🖨️ Print / Export PDF</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="printable-paper">
+            <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:14px;">
+                <h2 style="margin:0;">UKS ACADEMY – CLASS 10 BOARD PRACTICE PAPER</h2>
+                <div style="font-weight:700; margin-top:4px;">Subject: ${subObj.name_en} (${subObj.name_ur})</div>
+                <div style="font-size:13px; margin-top:4px;">Time Allowed: ${subObj.timeMins} Minutes | Total Marks: ${subObj.totalMarks} | Syllabus: PCTB / NCP</div>
+            </div>
+
+            <h3 style="background:#f1f5f9; padding:6px 10px; font-size:15px;">PART-I (OBJECTIVE SECTION)</h3>
+            ${mcqs.length === 0 ? '<p>No MCQs indexed for this subject yet.</p>' : mcqs.map((q, i) => `
+                <div style="margin:10px 0; font-size:14px;">
+                    <strong>Q.${i + 1}:</strong> ${q.q_en} <span style="float:right; font-size:12px; color:var(--muted);">[${q.board} ${q.year}]</span>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:4px; padding-left:16px;">
+                        <div>(A) ${q.options_en[0]}</div>
+                        <div>(B) ${q.options_en[1]}</div>
+                        <div>(C) ${q.options_en[2]}</div>
+                        <div>(D) ${q.options_en[3]}</div>
+                    </div>
+                </div>
+            `).join("")}
+
+            <h3 style="background:#f1f5f9; padding:6px 10px; font-size:15px; margin-top:18px;">PART-II (SUBJECTIVE SECTION)</h3>
+            ${subjs.length === 0 ? '<p style="font-size:13px; color:var(--muted);">Add more subjective questions via Admin Panel to expand Part-II.</p>' : subjs.map((q, i) => `
+                <div style="margin:10px 0; font-size:14px;">
+                    <strong>Q.${i + 1}:</strong> ${q.q_en} <strong>(${q.marks} Marks)</strong>
+                </div>
+            `).join("")}
+
+            <div style="margin-top:24px; border-top:1px dashed #94a3b8; padding-top:10px; font-size:12px;">
+                <strong>Official Answer Key:</strong>
+                ${mcqs.map((q, i) => `Q.${i + 1}: ${["A","B","C","D"][q.answerIndex]}`).join(" | ")}
+            </div>
+        </div>
+    `;
+}
+
+function renderAnalytics() {
+    const currentQs = state.questions.filter(q => q.syllabusStatus.startsWith("Current"));
+    const histQs = state.questions.filter(q => !q.syllabusStatus.startsWith("Current"));
+    const topRepeated = [...currentQs].sort((a, b) => (b.frequency || 1) - (a.frequency || 1)).slice(0, 5);
+
+    return `
+        <div class="card mb-2">
+            <h2>📈 Class 10 Past-Paper Frequency & Syllabus Analytics</h2>
+            <p style="font-size:13px; color:var(--muted);">Calculated strictly from verified indexed examination records.</p>
+            <div class="stat-grid mt-2">
+                <div class="stat-card">
+                    <div class="stat-val">${state.questions.length}</div>
+                    <div class="stat-lbl">Total Indexed Qs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" style="color:var(--success)">${currentQs.length}</div>
+                    <div class="stat-lbl">Current Syllabus</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" style="color:var(--danger)">${histQs.length}</div>
+                    <div class="stat-lbl">Historical Archive</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="mb-2" style="font-size:16px;">Most Repeated Questions Across Punjab Boards</h3>
+            ${topRepeated.map(q => `
+                <div style="border-bottom:1px solid var(--border); padding:10px 0;">
+                    <div class="flex-between">
+                        <span class="badge badge-blue">${q.subject.toUpperCase()} • ${q.chapter}</span>
+                        <span class="badge badge-amber">Appeared in ${q.frequency} verified papers</span>
+                    </div>
+                    <div style="font-size:14px; font-weight:600; margin-top:4px;">${q.q_en}</div>
+                    <div style="font-size:11px; color:var(--muted);">Boards: ${(q.boardsAppeared || [q.board]).join(", ")}</div>
+                </div>
+            `).join("")}
+        </div>
+    `;
+}
+
+function renderDashboard() {
+    const totalTests = state.history.length;
+    const totalQs = state.history.reduce((sum, h) => sum + h.total, 0);
+    const totalCorrect = state.history.reduce((sum, h) => sum + h.score, 0);
+    const avgPct = totalQs > 0 ? Math.round((totalCorrect / totalQs) * 100) : 0;
+
+    return `
+        <div class="card mb-2">
+            <h2>📊 Class 10 Student Performance Dashboard</h2>
+            <p style="font-size:13px; color:var(--muted);">Student: <strong>${state.student.name}</strong> | Class: <strong>10</strong> | Group: <strong>${state.student.group.toUpperCase()}</strong></p>
+
+            <div class="stat-grid mt-2">
+                <div class="stat-card">
+                    <div class="stat-val">${totalTests}</div>
+                    <div class="stat-lbl">Tests Attempted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">${totalCorrect}/${totalQs}</div>
+                    <div class="stat-lbl">Correct Answers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" style="color:var(--secondary)">${avgPct}%</div>
+                    <div class="stat-lbl">Overall Percentage</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" style="color:var(--danger)">${state.wrongNotebook.length}</div>
+                    <div class="stat-lbl">Weak Questions</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-2">
+            <h3 class="mb-2" style="font-size:15px;">Test History & Progress Chart</h3>
+            ${state.history.length === 0 ? '<p style="font-size:13px; color:var(--muted);">No tests attempted yet. Select a subject from Home to begin.</p>' : state.history.map(h => `
+                <div class="bar-row">
+                    <div class="bar-label">
+                        <span>${h.title} (${h.date})</span>
+                        <span>${h.score}/${h.total} (${Math.round((h.score/h.total)*100)}%)</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width:${Math.round((h.score/h.total)*100)}%"></div>
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+    `;
+}
+
+function renderAdmin() {
+    return `
+        <div class="card mb-2">
+            <h2>⚙️ UKS Academy Admin Panel (Class 10)</h2>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Manage Class 10 question banks, tag syllabus versions, and export/import JSON data.</p>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="adm-sub">
+                        ${SUBJECTS_CATALOG.map(s => `<option value="${s.id}">${s.name_en}</option>`).join("")}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chapter Name</label>
+                    <input type="text" id="adm-chap" placeholder="e.g., Chemical Equilibrium">
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>Question Type</label>
+                    <select id="adm-type">
+                        <option value="mcq">Objective MCQ</option>
+                        <option value="short">Short Question</option>
+                        <option value="numerical">Numerical / Long</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Board Source</label>
+                    <input type="text" id="adm-board" value="BISE Lahore" placeholder="BISE Lahore">
+                </div>
+                <div class="form-group">
+                    <label>Syllabus Status</label>
+                    <select id="adm-status">
+                        <option value="Current (2025-26)">Current (2025-26)</option>
+                        <option value="Historical / Excluded from Current Syllabus">Historical / Excluded</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Question Statement (English)</label>
+                <textarea id="adm-q-en" rows="2" placeholder="Enter verified Class 10 question in English..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Question Statement (Urdu - Optional)</label>
+                <textarea id="adm-q-ur" rows="2" dir="rtl" placeholder="اردو میں سوال درج کریں..."></textarea>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Options (Comma-separated for MCQ)</label>
+                    <input type="text" id="adm-opts" placeholder="Option A, Option B, Option C, Option D">
+                </div>
+                <div class="form-group">
+                    <label>Correct Option Index (0=A, 1=B, 2=C, 3=D)</label>
+                    <input type="number" id="adm-ans" min="0" max="3" value="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Detailed Explanation / Model Answer</label>
+                <textarea id="adm-exp" rows="2" placeholder="Step-by-step concept explanation or marking rubric..."></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="adminAddQuestion()">➕ Save Question to Class 10 Database</button>
+        </div>
+
+        <div class="card">
+            <h3 class="mb-2" style="font-size:15px;">Database Export & Reset</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="exportQuestionBank()">⬇️ Export Class 10 JSON</button>
+                <button class="btn btn-danger btn-sm" onclick="resetDatabase()">🔄 Reset to Factory Default</button>
+            </div>
+        </div>
+    `;
+}
+
+function adminAddQuestion() {
+    const sub = document.getElementById("adm-sub").value;
+    const chap = document.getElementById("adm-chap").value.trim() || "General Chapter";
+    const qType = document.getElementById("adm-type").value;
+    const board = document.getElementById("adm-board").value.trim() || "PCTB";
+    const syllabusStatus = document.getElementById("adm-status").value;
+    const q_en = document.getElementById("adm-q-en").value.trim();
+    const q_ur = document.getElementById("adm-q-ur").value.trim() || q_en;
+    const optsRaw = document.getElementById("adm-opts").value.split(",").map(s => s.trim()).filter(Boolean);
+    const answerIndex = parseInt(document.getElementById("adm-ans").value, 10) || 0;
+    const exp = document.getElementById("adm-exp").value.trim();
+
+    if (!q_en) {
+        alert("Please enter the question text.");
+        return;
+    }
+
+    const newQ = {
+        id: "UKS10-" + Date.now(),
+        subject: sub,
+        chapter: chap,
+        topic: chap,
+        qType,
+        difficulty: "Moderate",
+        marks: qType === "mcq" ? 1 : (qType === "short" ? 2 : 5),
+        q_en,
+        q_ur,
+        options_en: optsRaw.length === 4 ? optsRaw : ["Option A", "Option B", "Option C", "Option D"],
+        options_ur: optsRaw.length === 4 ? optsRaw : ["الف", "ب", "ج", "د"],
+        answerIndex,
+        exp_en: exp,
+        exp_ur: exp,
+        modelAns_en: exp,
+        modelAns_ur: exp,
+        sourceType: "Admin Verified Entry",
+        board,
+        year: "2026",
+        session: "First Annual",
+        frequency: 1,
+        boardsAppeared: [board],
+        syllabusStatus
+    };
+
+    state.questions.unshift(newQ);
+    saveState();
+    alert("Question successfully added to UKS Academy Class 10 Database!");
+    render();
+}
+
+function exportQuestionBank() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.questions, null, 2));
+    const dlAnchor = document.createElement("a");
+    dlAnchor.setAttribute("href", dataStr);
+    dlAnchor.setAttribute("download", "uks_academy_class10_qbank.json");
+    document.body.appendChild(dlAnchor);
+    dlAnchor.click();
+    dlAnchor.remove();
+}
+
+function resetDatabase() {
+    if (confirm("Reset all Class 10 custom questions and progress to factory defaults?")) {
+        localStorage.removeItem("uks_class10_state_v1");
+        location.reload();
+    }
+}
+
+initApp();
+</script>
+</body>
+</html>
